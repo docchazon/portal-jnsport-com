@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>江南体育 · 再次遇见</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: #2e3a45;
+      padding: 2rem 1.5rem;
+    }
+
+    .page-wrapper {
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+
+    /* 主视觉卡片 —— 再次回归 */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      padding: 2.8rem 2rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #e8ebee;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .hero-card:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #1f2b36;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      font-weight: 400;
+      color: #607b96;
+    }
+
+    .hero-text {
+      max-width: 640px;
+      font-size: 1.05rem;
+      color: #3f4d5c;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-meta {
+      display: inline-block;
+      margin-top: 1.2rem;
+      padding: 0.35rem 1rem;
+      background: #eef1f5;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #4e6276;
+      border: 1px solid #dce2e9;
+    }
+
+    /* 两栏卡片网格 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e5e9ee;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem 1.6rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .info-card:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #889aa8;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .card-heading {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #1f2b36;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid #eef2f6;
+    }
+
+    .card-list {
+      list-style: none;
+    }
+
+    .card-list li {
+      padding: 0.5rem 0;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      font-size: 0.98rem;
+      color: #34495e;
+      border-bottom: 1px dashed #edf0f4;
+    }
+
+    .card-list li:last-child {
+      border-bottom: none;
+    }
+
+    .card-list li::before {
+      content: "·";
+      color: #7c93aa;
+      font-weight: 700;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .card-text {
+      font-size: 0.98rem;
+      color: #3e5365;
+      margin-bottom: 0.8rem;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    .tag {
+      background: #f0f3f7;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #3e5c74;
+      border: 1px solid #dee5ec;
+    }
+
+    /* 整段自然链接卡片（段落式） */
+    .link-paragraph-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e5e9ee;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      padding: 2rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .link-paragraph-card p {
+      font-size: 1rem;
+      color: #2f4255;
+      margin-bottom: 1rem;
+    }
+
+    .link-paragraph-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .inline-link {
+      color: #25607a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #cbdae5;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .inline-link:hover {
+      border-bottom-color: #25607a;
+      color: #103e54;
+    }
+
+    /* FAQ 摘要卡片 */
+    .faq-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e5e9ee;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .faq-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #edf1f6;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #1a2a38;
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+    }
+
+    .faq-a {
+      font-size: 0.95rem;
+      color: #4d6277;
+      padding-left: 0.2rem;
+    }
+
+    .faq-a a {
+      color: #25607a;
+      text-decoration: none;
+      border-bottom: 1px solid #d1deea;
+    }
+
+    .faq-a a:hover {
+      border-bottom-color: #25607a;
+    }
+
+    /* 底部 */
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #7b8e9f;
+      border-top: 1px solid #dce3ea;
+      padding-top: 1.8rem;
+      margin-top: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-note a {
+      color: #3a6180;
+      text-decoration: none;
+      border-bottom: 1px solid #c2d2e0;
+    }
+
+    .footer-note a:hover {
+      border-bottom-color: #3a6180;
+    }
+
+    /* 响应式 */
+    @media (max-width: 680px) {
+      body {
+        padding: 1.2rem 1rem;
+      }
+
+      .hero-card {
+        padding: 2rem 1.2rem;
+      }
+
+      .hero-title {
+        font-size: 1.7rem;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .info-card,
+      .link-paragraph-card,
+      .faq-card {
+        padding: 1.4rem 1.2rem;
+      }
+
+      .card-heading {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- 主视觉卡片：再次回归，持续关注 -->
+  <div class="hero-card">
+    <div class="hero-title">再次遇见 <span>· 收藏此刻</span></div>
+    <div class="hero-text">
+      有些地方，值得你放进浏览器的书签栏。不是为了追赶什么，而是在某个想舒展的下午，自然地想起，自然地回来。
+    </div>
+    <div class="hero-text">
+      从第一次偶然的到访，到成为习惯性点开的小站，这中间没有催促，只有一种舒适的内容节奏。
+    </div>
+    <div class="hero-meta">✦ 常回 · 常新</div>
+  </div>
+
+  <!-- 两栏卡片：用途 × 适合人群 -->
+  <div class="grid-2">
+
+    <!-- 用途卡片 -->
+    <div class="info-card">
+      <div class="card-label">日常用途</div>
+      <div class="card-heading">可以做什么</div>
+      <ul class="card-list">
+        <li>浏览体育动态与资讯，保持对赛事的轻量关注</li>
+        <li>发现不同运动的入门介绍与趣味视角</li>
+        <li>在碎片时间里，看几段简洁的赛事回顾或趋势解读</li>
+        <li>把感兴趣的内容收藏起来，下次继续翻阅</li>
+      </ul>
+      <div class="tag-group">
+        <span class="tag">每日阅读</span>
+        <span class="tag">运动视野</span>
+        <span class="tag">轻资讯</span>
+      </div>
+    </div>
+
+    <!-- 适合人群卡片 -->
+    <div class="info-card">
+      <div class="card-label">适合人群</div>
+      <div class="card-heading">谁在停留</div>
+      <ul class="card-list">
+        <li>平时只偶尔看球、但不想错过重要话题的轻度爱好者</li>
+        <li>喜欢干净阅读界面、讨厌弹窗和过度推送的人</li>
+        <li>已经收藏过、隔段时间想看看有没有新内容的朋友</li>
+        <li>刚接触体育内容、希望从温和的切口进入的访客</li>
+      </ul>
+      <div class="tag-group">
+        <span class="tag">轻度关注</span>
+        <span class="tag">安静浏览</span>
+        <span class="tag">回归用户</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自然链接段落卡片：从收藏到持续关注 -->
+  <div class="link-paragraph-card">
+    <p>
+      如果你曾在某个时刻把 <a href="https://portal-jnsport.com" class="inline-link">江南体育</a> 加入书签，那么这次回来，你会发现界面依然干净，内容依然不急不躁。它没有堆积横幅，也没有闪烁的提醒——一切还是你最初喜欢的样子。
+    </p>
+    <p>
+      我们一直相信，真正值得反复访问的站点，不需要华丽的入口，也不需要刻意地“再次打开”。它只是安静地待在你的书签栏里，等你想起时，点一下，就回到了熟悉的阅读节奏。收藏它，不是任务，而是一种从容的信任。
+    </p>
+    <p>
+      当然，如果你还没有收藏过，现在也完全来得及。把 <a href="https://portal-jnsport.com" class="inline-link">江南体育</a> 放到一个方便的位置，下次想看体育内容时，就不用再费力搜索了。一点小小的整理，换来以后每次的顺畅抵达。
+    </p>
+  </div>
+
+  <!-- FAQ 摘要卡片：关于回访与收藏 -->
+  <div class="faq-card">
+    <div class="card-heading" style="border-bottom: none; margin-bottom: 0.2rem;">你可能想问</div>
+    <div class="faq-item">
+      <div class="faq-q">为什么要收藏这个站点？</div>
+      <div class="faq-a">因为它专注于提供内容本身，没有冗余的干扰。适合放在书签栏里，作为体育资讯的一个安静入口。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">内容更新频繁吗？</div>
+      <div class="faq-a">保持适度的更新节奏，不会刷屏，但重要的话题和视角不会缺席。你可以隔一段时间回来看看，总有新内容可读。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">我如何最快回到这里？</div>
+      <div class="faq-a">在浏览器中把 <a href="https://portal-jnsport.com">江南体育</a> 添加到书签或收藏夹，下次直接点击即可。也欢迎你把它设为主页，每次开浏览器就能看到。</div>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer-note">
+    <a href="https://portal-jnsport.com">江南体育</a> · 收藏即重逢
+  </div>
+
+</div>
+</body>
+</html>

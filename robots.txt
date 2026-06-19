@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://docchazon.github.io/portal-jnsport-com/sitemap.xml
